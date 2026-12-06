@@ -11,7 +11,6 @@ def multiply(comm, matrix, vector):
     block = np.empty((counts[comm.rank], vector.size))
     source = target = result = None
     if comm.rank == 0:
-        # Scatterv counts scalars in the matrix, Gatherv counts rows.
         source = [matrix, counts * vector.size, offsets * vector.size,
                   MPI.DOUBLE]
         result = np.empty(matrix.shape[0])

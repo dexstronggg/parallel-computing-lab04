@@ -8,7 +8,6 @@ from kernels.lab02.operations import transpose_product, row_layout
 
 
 def packed_ax(comm, matrix, x):
-    # Input contract: matrix coefficients are integers representable by int8.
     x, counts, offsets = distribute_parameters(comm, matrix, x)
     local = np.empty((counts[comm.rank], x.size), dtype=np.int8)
     source = target = answer = None

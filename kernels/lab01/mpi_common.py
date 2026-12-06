@@ -36,7 +36,6 @@ def run(multiply):
             matrix, vector = read_problem(args.data)
         except (OSError, ValueError) as exc:
             error = str(exc)
-    # Notify every rank before the first buffer collective.
     error = comm.bcast(error, root=0)
     if error:
         raise SystemExit(error)
